@@ -1,0 +1,12 @@
+Added Component: Designator=Q6(TO229P760X270X1364-3)
+Add component (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/BD140/Onsemi/view-part/?ref=eda"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MF"; Value = "ON Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "MP"; Value = "BD140"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Package"; Value = "TO-225-3 ON Semiconductor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/BD140/Onsemi/view-part/?ref=snap"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Add component: Footprint Not Found RVAR
+Added Member To Class: ClassName=Sheet2 Member=Component Q2 BD912
+Added Member To Class: ClassName=Sheet2 Member=Component Q4 TIP42C
+Added Member To Class: ClassName=Sheet2 Member=Component Q6 BD140
+Add Class Member: Failed to add class member : Component R7 20K
