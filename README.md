@@ -1,2 +1,2 @@
-# 🔊 Differential Input OCL Power Amplifier
+# 🔊 20W Audio Power Amplifier
 - Power 20W
