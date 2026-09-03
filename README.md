@@ -19,7 +19,7 @@
 - **Proteus 8 Professional** – Circuit operation simulation and testing
 - **Git/GitHub** – Source code and documentation management
 
-- ## 📁 Project structure
+## 📁 Project structure
 
 ```text
 20w_audio_power_amplifier/
