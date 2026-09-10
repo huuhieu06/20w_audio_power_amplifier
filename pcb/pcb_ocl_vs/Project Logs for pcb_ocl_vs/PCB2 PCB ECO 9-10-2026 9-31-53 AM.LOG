@@ -1,0 +1,15 @@
+Removed Pin From Net: NetName=NetQ1_1 Pin=R3-1
+Removed Pin From Net: NetName=NetC8_1 Pin=R3-2
+Removed Pin From Net: NetName=NetC8_1 Pin=R4-1
+Removed Pin From Net: NetName=NetQ2_1 Pin=R4-2
+Change Component Footprint: Designator=R3 Old Footprint=RES-1/4W-SMALL New Footprint=DIEN TRO 3W (tube)
+Change Component Footprint: Designator=R4 Old Footprint=RES-1/4W-SMALL New Footprint=DIEN TRO 3W (tube)
+Change component parameters: Designator = "R3" ("R3"); Footprint = "RES-1/4W-SMALL"; UniqueID = "\VILRXAJK" ("\VILRXAJK")
+Change component parameters (AddParameter): Name = "Creator"; Value = "Nguyen Ba Bien"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R4" ("R4"); Footprint = "RES-1/4W-SMALL"; UniqueID = "\QNDSWWMA" ("\QNDSWWMA")
+Change component parameters (AddParameter): Name = "Creator"; Value = "Nguyen Ba Bien"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetC8_1 Pin=R3-1
+Added Pin To Net: NetName=NetQ1_1 Pin=R3-2
+Added Pin To Net: NetName=NetQ2_1 Pin=R4-1
+Added Pin To Net: NetName=NetC8_1 Pin=R4-2
+Added Pin To Net: NetName=NetQ9_2 Pin=REE-1

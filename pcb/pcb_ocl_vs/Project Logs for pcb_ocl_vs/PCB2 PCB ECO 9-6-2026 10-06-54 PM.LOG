@@ -1,0 +1,21 @@
+Removed Pin From Net: NetName=NetC8_1 Pin=HD1-1
+Removed Pin From Net: NetName=GND Pin=HD1-2
+Removed Pin From Net: NetName=GND Pin=HD2-1
+Removed Pin From Net: NetName=Net_1 Pin=HD2-2
+Change Component Footprint: Designator=HD1 Old Footprint=HDR2 New Footprint=HED2
+Change Component Footprint: Designator=HD2 Old Footprint=HDR2 New Footprint=HED2
+Change Component Comment : Designator=HD1 Old Comment=Header2 New Comment=Header 2_1
+Change Component Comment : Designator=HD2 Old Comment=Header2 New Comment=Header 2_1
+Change component parameters: Designator = "HD1" ("HD1"); Footprint = "HDR2"; UniqueID = "\ZGGNZFTH" ("\ZGGNZFTH")
+Change component parameters (AddParameter): Name = "Class"; Value = "Connector"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Generic Components"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "Header 2"; VariantName = "[No Variations]"
+Change component parameters: Designator = "HD2" ("HD2"); Footprint = "HDR2"; UniqueID = "\VGAQSPOD" ("\VGAQSPOD")
+Change component parameters (AddParameter): Name = "Class"; Value = "Connector"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer"; Value = "Generic Components"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "Header 2"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=HD1-1
+Added Pin To Net: NetName=Net_1 Pin=HD1-2
+Added Pin To Net: NetName=NetC8_1 Pin=HD2-1
+Added Pin To Net: NetName=GND Pin=HD2-2
+Added Pin To Net: NetName=NetQ9_3 Pin=REE-1

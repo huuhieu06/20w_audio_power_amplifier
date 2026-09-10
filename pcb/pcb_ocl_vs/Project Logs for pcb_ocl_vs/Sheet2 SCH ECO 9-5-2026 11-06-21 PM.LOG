@@ -1,0 +1,19 @@
+Change Component Footprint: Designator=Q5 Old Footprint=QTO-92 New Footprint=TO92
+Change Component Footprint: Designator=Q7 Old Footprint=QTO-92 New Footprint=TO92
+Change Component Footprint: Designator=Q8 Old Footprint=QTO-92 New Footprint=TO92
+Change Component Footprint: Designator=Q9 Old Footprint=QTO-92 New Footprint=TO92
+Change Component Footprint: Designator=Q6 Old Footprint=TO126 New Footprint=TO92127P520H787-3
+Change Component Comment: Designator=Q5 Old Comment=A1013 New Comment=2N5401
+Change Component Comment: Designator=Q7 Old Comment=A1013 New Comment=2N5401
+Change Component Comment: Designator=Q8 Old Comment=A1013 New Comment=2N5401
+Change Component Comment: Designator=Q9 Old Comment=A1013 New Comment=2N5401
+Change Pin Designator/Name:  Old Designator=Q5-1 Old Name=E New Designator =B New Name=3
+Change Pin Designator/Name:  Old Designator=Q5-2 Old Name=C New Designator =E New Name=1
+Change Pin Designator/Name:  Old Designator=Q5-3 Old Name=B New Designator =C New Name=2
+Change Pin Designator/Name:  Old Designator=Q7-2 Old Name=C New Designator =B New Name=3
+Change Pin Designator/Name:  Old Designator=Q7-3 Old Name=B New Designator =C New Name=2
+Change Pin Designator/Name:  Old Designator=Q8-2 Old Name=C New Designator =B New Name=3
+Change Pin Designator/Name:  Old Designator=Q8-3 Old Name=B New Designator =C New Name=2
+Change Pin Designator/Name:  Old Designator=Q9-2 Old Name=C New Designator =B New Name=3
+Change Pin Designator/Name:  Old Designator=Q9-3 Old Name=B New Designator =C New Name=2
+Change Pin Designator/Name:  Old Designator=REE-2 Old Name=2 New Designator =1 New Name=1

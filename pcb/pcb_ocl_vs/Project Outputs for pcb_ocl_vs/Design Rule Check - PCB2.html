@@ -1,0 +1,667 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD25\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">9/10/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">6:08:19 PM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc" class="file"><acronym title="D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc">D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">109</td></tr>
+</table>
+</td>
+</table><a name="IDI0EQA04UKROWJZDLLGEVH4P5KOEBPTA4AH1LSCK5LTJ1NVP0GCWK"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHA2M22NYJUO2CAXP45IHESKBZBU5AUEF1HYY05BIXBYKU5H4WLUM">Clearance Constraint (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDMJVYF44PDJ2POK5QZDHQBQPBEP3NRAPQMJPU1ZH1AJF0MHTSREHG">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDK2SPPCGWA1TBLNEMDFQTJQ1G1CFEEP5SVUPBBBFL4GSENJYBLWND">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDUOGPLA0LV43KGBIJX0VLXAZYGFK4E41IFLLRRXFAXZT0QDKZH3ZE">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUOWWG1WJRNAYMHRU0M1NQEIVWJICDITGXPXP00HQLKAFQIOEUFNJ">Width Constraint (Min=0.8mm) (Max=2.5mm) (Preferred=2mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDJYQPPUJFN45MCYKPP3XFPHDNQBH0AV53MMOP0LNZCDVF0HJ0CGXI">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDKB30BZ1MCL4QIJDK4XUWJVUGKUWCY23YNH2SGOCAE0BYDDXPN1F">Power Plane Connect Rule(Relief Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNAN4VYZUTJA5I1EM3QHM4I30HEQCVGTBR01K4BBF4FJYJGKNXJ2N">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTJWQLKNLALW4MGDGCC1HQZ5TUPMLBOSCLDXSA3KOYCYVY31QDL0O">Hole To Hole Clearance (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDVFWZEOBKH2HRFMLC23I3WP3MSDFBZOJCYSI3ALO4ZE022VET04VC">Minimum Solder Mask Sliver (Gap=0.254mm) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJPWQO1PTTIUWNRZZNO54BEJ45HKK2VU300CY35MRT0WSCSGN2CXD">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</a></td>
+<td class="column2">83</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDGIMFOHGJB20GEKBJSR4HTENJ0NTXNBYTXQZ4R0B20HGU35WYFL2E">Silk to Silk (Clearance=0.254mm) (All),(All)</a></td>
+<td class="column2">22</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDJNV2LVMLEHSSNARZMA1RXUISTHYKPY0Y0KK02FPMV2PKV4XGUBWG">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDUF3S0LUBVV5TBDBG5SBXDFTLYN4OIU2M4I3EGVDCVVKYRB0YEAHG">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">109</td>
+</tr>
+</table><br><a name="IDK2SPPCGWA1TBLNEMDFQTJQ1G1CFEEP5SVUPBBBFL4GSENJYBLWND"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2296.472mil|Location2.X=2849mil|Location1.Y=2398mil|Location2.Y=2485.102mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2296.472mil|Location2.X=2849mil|Location1.Y=2398mil|Location2.Y=2485.102mil|Absolute=True">Un-Routed Net Constraint: Net NetC3_2 Between Pad C7-1(59.182mm,62.23mm) on Multi-Layer And Pad Q6-2(70.993mm,61.849mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2706mil|Location2.X=2994mil|Location1.Y=3361mil|Location2.Y=3449mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2706mil|Location2.X=2994mil|Location1.Y=3361mil|Location2.Y=3449mil|Absolute=True">Un-Routed Net Constraint: Net NetD6_2 Between Pad D7-1(69.85mm,86.487mm) on Multi-Layer And Pad D6-2(74.93mm,86.487mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2798.5mil|Location2.X=3626.5mil|Location1.Y=1653.5mil|Location2.Y=2761.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2798.5mil|Location2.X=3626.5mil|Location1.Y=1653.5mil|Location2.Y=2761.5mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad R13-2(72.263mm,68.961mm) on Multi-Layer And Pad RSP-2(90.932mm,43.18mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181mil|Location2.X=3279mil|Location1.Y=2403.5mil|Location2.Y=2576.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3181mil|Location2.X=3279mil|Location1.Y=2403.5mil|Location2.Y=2576.5mil|Absolute=True">Un-Routed Net Constraint: Net NetD3_2 Between Pad VR2-2(82.042mm,61.976mm) on Multi-Layer And Pad VR2-1(82.042mm,64.516mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDJPWQO1PTTIUWNRZZNO54BEJ45HKK2VU300CY35MRT0WSCSGN2CXD"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=0.254mm) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4982.255mil|Location2.X=4993.505mil|Location1.Y=2242.095mil|Location2.Y=2254.57mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4982.255mil|Location2.X=4993.505mil|Location1.Y=2242.095mil|Location2.Y=2254.57mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.047mm &lt; 0.254mm) Between Arc (125.476mm,56.388mm) on Top Overlay And Pad OUT-2(125.476mm,56.388mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4886.495mil|Location2.X=4897.745mil|Location1.Y=2384.206mil|Location2.Y=2396.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4886.495mil|Location2.X=4897.745mil|Location1.Y=2384.206mil|Location2.Y=2396.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.047mm &lt; 0.254mm) Between Arc (125.476mm,61.468mm) on Top Overlay And Pad OUT-1(125.476mm,61.468mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1192.255mil|Location2.X=1203.505mil|Location1.Y=4207.095mil|Location2.Y=4219.57mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1192.255mil|Location2.X=1203.505mil|Location1.Y=4207.095mil|Location2.Y=4219.57mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.047mm &lt; 0.254mm) Between Arc (29.21mm,106.299mm) on Top Overlay And Pad Audio-2(29.21mm,106.299mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1096.495mil|Location2.X=1107.745mil|Location1.Y=4349.206mil|Location2.Y=4361.68mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1096.495mil|Location2.X=1107.745mil|Location1.Y=4349.206mil|Location2.Y=4361.68mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.047mm &lt; 0.254mm) Between Arc (29.21mm,111.379mm) on Top Overlay And Pad Audio-1(29.21mm,111.379mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.047mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1631.272mil|Location2.X=1638.939mil|Location1.Y=3110.053mil|Location2.Y=3117.72mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1631.272mil|Location2.X=1638.939mil|Location1.Y=3110.053mil|Location2.Y=3117.72mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (38.583mm,80.58mm) on Top Overlay And Pad Q8-1(41.148mm,80.264mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1396.226mil|Location2.X=1403.892mil|Location1.Y=3116.193mil|Location2.Y=3123.859mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1396.226mil|Location2.X=1403.892mil|Location1.Y=3116.193mil|Location2.Y=3123.859mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (38.583mm,80.58mm) on Top Overlay And Pad Q8-3(36.068mm,80.264mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1596.368mil|Location2.X=1607.618mil|Location1.Y=3525.511mil|Location2.Y=3536.761mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1596.368mil|Location2.X=1607.618mil|Location1.Y=3525.511mil|Location2.Y=3536.761mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.058mm &lt; 0.254mm) Between Arc (39.782mm,89.841mm) on Top Overlay And Pad REE-1(41.148mm,88.519mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.058mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1694.644mil|Location2.X=1702.31mil|Location1.Y=3849.38mil|Location2.Y=3857.047mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1694.644mil|Location2.X=1702.31mil|Location1.Y=3849.38mil|Location2.Y=3857.047mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (46.126mm,96.458mm) on Top Overlay And Pad Q9-1(43.561mm,96.774mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1931.108mil|Location2.X=1938.774mil|Location1.Y=3846.141mil|Location2.Y=3853.807mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1931.108mil|Location2.X=1938.774mil|Location1.Y=3846.141mil|Location2.Y=3853.807mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (46.126mm,96.458mm) on Top Overlay And Pad Q9-3(48.641mm,96.774mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1804.644mil|Location2.X=1812.31mil|Location1.Y=3169.38mil|Location2.Y=3177.047mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1804.644mil|Location2.X=1812.31mil|Location1.Y=3169.38mil|Location2.Y=3177.047mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (48.92mm,79.186mm) on Top Overlay And Pad Q7-1(46.355mm,79.502mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2041.108mil|Location2.X=2048.774mil|Location1.Y=3166.141mil|Location2.Y=3173.807mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2041.108mil|Location2.X=2048.774mil|Location1.Y=3166.141mil|Location2.Y=3173.807mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (48.92mm,79.186mm) on Top Overlay And Pad Q7-3(51.435mm,79.502mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2320.511mil|Location2.X=2331.761mil|Location1.Y=4337.382mil|Location2.Y=4348.632mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2320.511mil|Location2.X=2331.761mil|Location1.Y=4337.382mil|Location2.Y=4348.632mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.058mm &lt; 0.254mm) Between Arc (59.234mm,111.221mm) on Top Overlay And Pad VR3-1(57.912mm,109.855mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.058mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2373.239mil|Location2.X=2384.489mil|Location1.Y=2881.368mil|Location2.Y=2892.618mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2373.239mil|Location2.X=2384.489mil|Location1.Y=2881.368mil|Location2.Y=2892.618mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.058mm &lt; 0.254mm) Between Arc (60.273mm,72.421mm) on Top Overlay And Pad VR4-1(61.595mm,73.787mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.058mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2293.168mil|Location2.X=2304.418mil|Location1.Y=2410.53mil|Location2.Y=2423.866mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2293.168mil|Location2.X=2304.418mil|Location1.Y=2410.53mil|Location2.Y=2423.866mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.092mm &lt; 0.254mm) Between Arc (60.452mm,62.23mm) on Top Overlay And Pad C7-1(59.182mm,62.23mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.092mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2458.224mil|Location2.X=2469.474mil|Location1.Y=2434.369mil|Location2.Y=2445.619mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2458.224mil|Location2.X=2469.474mil|Location1.Y=2434.369mil|Location2.Y=2445.619mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.231mm &lt; 0.254mm) Between Arc (60.452mm,62.23mm) on Top Overlay And Pad C7-2(61.722mm,62.23mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.231mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2742.256mil|Location2.X=2749.923mil|Location1.Y=2317.515mil|Location2.Y=2325.181mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2742.256mil|Location2.X=2749.923mil|Location1.Y=2317.515mil|Location2.Y=2325.181mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (71.309mm,61.874mm) on Top Overlay And Pad Q6-1(70.993mm,59.309mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2751.193mil|Location2.X=2758.859mil|Location1.Y=2551.108mil|Location2.Y=2558.774mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2751.193mil|Location2.X=2758.859mil|Location1.Y=2551.108mil|Location2.Y=2558.774mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (71.309mm,61.874mm) on Top Overlay And Pad Q6-3(70.993mm,64.389mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3127.616mil|Location2.X=3140.952mil|Location1.Y=2055.582mil|Location2.Y=2066.832mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3127.616mil|Location2.X=3140.952mil|Location1.Y=2055.582mil|Location2.Y=2066.832mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.092mm &lt; 0.254mm) Between Arc (80.391mm,50.292mm) on Top Overlay And Pad C2-1(80.391mm,51.562mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.092mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3149.369mil|Location2.X=3160.619mil|Location1.Y=1890.526mil|Location2.Y=1901.776mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3149.369mil|Location2.X=3160.619mil|Location1.Y=1890.526mil|Location2.Y=1901.776mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.231mm &lt; 0.254mm) Between Arc (80.391mm,50.292mm) on Top Overlay And Pad C2-2(80.391mm,49.022mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.231mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3270.511mil|Location2.X=3281.761mil|Location1.Y=2552.382mil|Location2.Y=2563.632mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3270.511mil|Location2.X=3281.761mil|Location1.Y=2552.382mil|Location2.Y=2563.632mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.058mm &lt; 0.254mm) Between Arc (83.364mm,65.882mm) on Top Overlay And Pad VR2-1(82.042mm,64.516mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.058mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3420.077mil|Location2.X=3427.744mil|Location1.Y=3644.819mil|Location2.Y=3652.485mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3420.077mil|Location2.X=3427.744mil|Location1.Y=3644.819mil|Location2.Y=3652.485mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (85.409mm,89.764mm) on Top Overlay And Pad Q5-1(85.725mm,92.329mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3411.141mil|Location2.X=3418.807mil|Location1.Y=3411.226mil|Location2.Y=3418.892mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3411.141mil|Location2.X=3418.807mil|Location1.Y=3411.226mil|Location2.Y=3418.892mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Arc (85.409mm,89.764mm) on Top Overlay And Pad Q5-3(85.725mm,87.249mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3435.511mil|Location2.X=3446.761mil|Location1.Y=4112.382mil|Location2.Y=4123.632mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3435.511mil|Location2.X=3446.761mil|Location1.Y=4112.382mil|Location2.Y=4123.632mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.058mm &lt; 0.254mm) Between Arc (87.555mm,105.506mm) on Top Overlay And Pad VR1-1(86.233mm,104.14mm) on Multi-Layer [Top Overlay] to [Top Solder] clearance [0.058mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3533.616mil|Location2.X=3544.866mil|Location1.Y=3269.375mil|Location2.Y=3280.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3533.616mil|Location2.X=3544.866mil|Location1.Y=3269.375mil|Location2.Y=3280.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D1-1(90.932mm,83.185mm) on Multi-Layer And Track (89.027mm,83.185mm)(89.789mm,83.185mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3265.125mil|Location2.X=3276.375mil|Location1.Y=3269.375mil|Location2.Y=3280.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3265.125mil|Location2.X=3276.375mil|Location1.Y=3269.375mil|Location2.Y=3280.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D1-2(82.042mm,83.185mm) on Multi-Layer And Track (83.185mm,83.185mm)(83.947mm,83.185mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3260.134mil|Location2.X=3271.384mil|Location1.Y=3079.375mil|Location2.Y=3090.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3260.134mil|Location2.X=3271.384mil|Location1.Y=3079.375mil|Location2.Y=3090.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D2-1(81.915mm,78.359mm) on Multi-Layer And Track (83.058mm,78.359mm)(83.82mm,78.359mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3528.625mil|Location2.X=3539.875mil|Location1.Y=3079.375mil|Location2.Y=3090.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3528.625mil|Location2.X=3539.875mil|Location1.Y=3079.375mil|Location2.Y=3090.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D2-2(90.805mm,78.359mm) on Multi-Layer And Track (88.9mm,78.359mm)(89.662mm,78.359mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3528.616mil|Location2.X=3539.866mil|Location1.Y=2864.375mil|Location2.Y=2875.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3528.616mil|Location2.X=3539.866mil|Location1.Y=2864.375mil|Location2.Y=2875.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D3-1(90.805mm,72.898mm) on Multi-Layer And Track (88.9mm,72.898mm)(89.662mm,72.898mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3260.125mil|Location2.X=3271.375mil|Location1.Y=2864.375mil|Location2.Y=2875.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3260.125mil|Location2.X=3271.375mil|Location1.Y=2864.375mil|Location2.Y=2875.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D3-2(81.915mm,72.898mm) on Multi-Layer And Track (83.058mm,72.898mm)(83.82mm,72.898mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2625.134mil|Location2.X=2636.384mil|Location1.Y=4109.375mil|Location2.Y=4120.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2625.134mil|Location2.X=2636.384mil|Location1.Y=4109.375mil|Location2.Y=4120.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D4-1(65.786mm,104.521mm) on Multi-Layer And Track (66.929mm,104.521mm)(67.691mm,104.521mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2893.625mil|Location2.X=2904.875mil|Location1.Y=4109.375mil|Location2.Y=4120.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2893.625mil|Location2.X=2904.875mil|Location1.Y=4109.375mil|Location2.Y=4120.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D4-2(74.676mm,104.521mm) on Multi-Layer And Track (72.771mm,104.521mm)(73.533mm,104.521mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2893.616mil|Location2.X=2904.866mil|Location1.Y=3904.375mil|Location2.Y=3915.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2893.616mil|Location2.X=2904.866mil|Location1.Y=3904.375mil|Location2.Y=3915.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D5-1(74.676mm,99.314mm) on Multi-Layer And Track (72.771mm,99.314mm)(73.533mm,99.314mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2625.125mil|Location2.X=2636.375mil|Location1.Y=3904.375mil|Location2.Y=3915.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2625.125mil|Location2.X=2636.375mil|Location1.Y=3904.375mil|Location2.Y=3915.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D5-2(65.786mm,99.314mm) on Multi-Layer And Track (66.929mm,99.314mm)(67.691mm,99.314mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2944.375mil|Location2.X=2955.625mil|Location1.Y=3708.616mil|Location2.Y=3719.866mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2944.375mil|Location2.X=2955.625mil|Location1.Y=3708.616mil|Location2.Y=3719.866mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D6-1(74.93mm,95.377mm) on Multi-Layer And Track (74.93mm,93.472mm)(74.93mm,94.234mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2944.375mil|Location2.X=2955.625mil|Location1.Y=3440.125mil|Location2.Y=3451.375mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2944.375mil|Location2.X=2955.625mil|Location1.Y=3440.125mil|Location2.Y=3451.375mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D6-2(74.93mm,86.487mm) on Multi-Layer And Track (74.93mm,87.63mm)(74.93mm,88.392mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2744.375mil|Location2.X=2755.625mil|Location1.Y=3440.134mil|Location2.Y=3451.384mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2744.375mil|Location2.X=2755.625mil|Location1.Y=3440.134mil|Location2.Y=3451.384mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D7-1(69.85mm,86.487mm) on Multi-Layer And Track (69.85mm,87.63mm)(69.85mm,88.392mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2744.375mil|Location2.X=2755.625mil|Location1.Y=3708.625mil|Location2.Y=3719.875mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2744.375mil|Location2.X=2755.625mil|Location1.Y=3708.625mil|Location2.Y=3719.875mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.038mm &lt; 0.254mm) Between Pad D7-2(69.85mm,95.377mm) on Multi-Layer And Track (69.85mm,93.472mm)(69.85mm,94.234mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3320.321mil|Location2.X=3327.988mil|Location1.Y=3639.076mil|Location2.Y=3646.742mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3320.321mil|Location2.X=3327.988mil|Location1.Y=3639.076mil|Location2.Y=3646.742mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q5-1(85.725mm,92.329mm) on Multi-Layer And Track (84.074mm,92.278mm)(84.703mm,92.719mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3359.388mil|Location2.X=3370.638mil|Location1.Y=3392.863mil|Location2.Y=3404.113mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3359.388mil|Location2.X=3370.638mil|Location1.Y=3392.863mil|Location2.Y=3404.113mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (0.178mm &lt; 0.254mm) Between Pad Q5-3(85.725mm,87.249mm) on Multi-Layer And Text "D1" (85.471mm,84.582mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0.178mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3321.279mil|Location2.X=3328.946mil|Location1.Y=3418.61mil|Location2.Y=3426.277mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3321.279mil|Location2.X=3328.946mil|Location1.Y=3418.61mil|Location2.Y=3426.277mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q5-3(85.725mm,87.249mm) on Multi-Layer And Track (84.074mm,87.122mm)(84.734mm,86.792mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2831.403mil|Location2.X=2839.07mil|Location1.Y=2315.829mil|Location2.Y=2323.496mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2831.403mil|Location2.X=2839.07mil|Location1.Y=2315.829mil|Location2.Y=2323.496mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q6-1(70.993mm,59.309mm) on Multi-Layer And Track (72.015mm,58.919mm)(72.644mm,59.36mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2830.167mil|Location2.X=2837.833mil|Location1.Y=2549.167mil|Location2.Y=2556.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2830.167mil|Location2.X=2837.833mil|Location1.Y=2549.167mil|Location2.Y=2556.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q6-3(70.993mm,64.389mm) on Multi-Layer And Track (71.984mm,64.846mm)(72.644mm,64.516mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1805.829mil|Location2.X=1813.496mil|Location1.Y=3085.93mil|Location2.Y=3093.597mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1805.829mil|Location2.X=1813.496mil|Location1.Y=3085.93mil|Location2.Y=3093.597mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q7-1(46.355mm,79.502mm) on Multi-Layer And Track (45.965mm,78.48mm)(46.406mm,77.851mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2035.742mil|Location2.X=2043.409mil|Location1.Y=3080.317mil|Location2.Y=3087.984mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2035.742mil|Location2.X=2043.409mil|Location1.Y=3080.317mil|Location2.Y=3087.984mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q7-3(51.435mm,79.502mm) on Multi-Layer And Track (51.562mm,77.851mm)(51.892mm,78.511mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1624.076mil|Location2.X=1631.742mil|Location1.Y=3207.012mil|Location2.Y=3214.678mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1624.076mil|Location2.X=1631.742mil|Location1.Y=3207.012mil|Location2.Y=3214.678mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q8-1(41.148mm,80.264mm) on Multi-Layer And Track (41.097mm,81.915mm)(41.538mm,81.286mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1398.167mil|Location2.X=1405.833mil|Location1.Y=3195.167mil|Location2.Y=3202.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1398.167mil|Location2.X=1405.833mil|Location1.Y=3195.167mil|Location2.Y=3202.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q8-3(36.068mm,80.264mm) on Multi-Layer And Track (35.611mm,81.255mm)(35.941mm,81.915mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1695.829mil|Location2.X=1703.496mil|Location1.Y=3765.93mil|Location2.Y=3773.597mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1695.829mil|Location2.X=1703.496mil|Location1.Y=3765.93mil|Location2.Y=3773.597mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q9-1(43.561mm,96.774mm) on Multi-Layer And Track (43.171mm,95.752mm)(43.612mm,95.123mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1925.742mil|Location2.X=1933.409mil|Location1.Y=3760.317mil|Location2.Y=3767.984mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1925.742mil|Location2.X=1933.409mil|Location1.Y=3760.317mil|Location2.Y=3767.984mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad Q9-3(48.641mm,96.774mm) on Multi-Layer And Track (48.768mm,95.123mm)(49.098mm,95.783mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2126.167mil|Location2.X=2133.833mil|Location1.Y=3758.725mil|Location2.Y=3766.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2126.167mil|Location2.X=2133.833mil|Location1.Y=3758.725mil|Location2.Y=3766.392mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R10-1(54.102mm,96.647mm) on Multi-Layer And Track (54.102mm,94.742mm)(54.102mm,96.012mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2130.167mil|Location2.X=2137.833mil|Location1.Y=3360.167mil|Location2.Y=3367.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2130.167mil|Location2.X=2137.833mil|Location1.Y=3360.167mil|Location2.Y=3367.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R10-2(54.229mm,84.455mm) on Multi-Layer And Track (54.204mm,85.446mm)(54.204mm,86.411mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4483.271mil|Location2.X=4490.937mil|Location1.Y=4081.167mil|Location2.Y=4088.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4483.271mil|Location2.X=4490.937mil|Location1.Y=4081.167mil|Location2.Y=4088.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R1-1(114.681mm,105.156mm) on Multi-Layer And Track (109.474mm,103.759mm)(119.634mm,103.759mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1976.167mil|Location2.X=1983.833mil|Location1.Y=2813.725mil|Location2.Y=2821.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1976.167mil|Location2.X=1983.833mil|Location1.Y=2813.725mil|Location2.Y=2821.392mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R11-1(50.292mm,72.644mm) on Multi-Layer And Track (50.292mm,70.739mm)(50.292mm,72.009mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1980.167mil|Location2.X=1987.833mil|Location1.Y=2415.167mil|Location2.Y=2422.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1980.167mil|Location2.X=1987.833mil|Location1.Y=2415.167mil|Location2.Y=2422.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R11-2(50.419mm,60.452mm) on Multi-Layer And Track (50.394mm,61.443mm)(50.394mm,62.408mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4483.271mil|Location2.X=4490.937mil|Location1.Y=3191.167mil|Location2.Y=3198.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4483.271mil|Location2.X=4490.937mil|Location1.Y=3191.167mil|Location2.Y=3198.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R1-2(114.681mm,79.756mm) on Multi-Layer And Track (109.474mm,81.153mm)(119.634mm,81.153mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1661.167mil|Location2.X=1668.833mil|Location1.Y=2823.725mil|Location2.Y=2831.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1661.167mil|Location2.X=1668.833mil|Location1.Y=2823.725mil|Location2.Y=2831.392mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R12-1(42.291mm,72.898mm) on Multi-Layer And Track (42.291mm,70.993mm)(42.291mm,72.263mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1665.167mil|Location2.X=1672.833mil|Location1.Y=2425.167mil|Location2.Y=2432.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1665.167mil|Location2.X=1672.833mil|Location1.Y=2425.167mil|Location2.Y=2432.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R12-2(42.418mm,60.706mm) on Multi-Layer And Track (42.393mm,61.697mm)(42.393mm,62.662mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2386.167mil|Location2.X=2393.833mil|Location1.Y=2706.167mil|Location2.Y=2713.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2386.167mil|Location2.X=2393.833mil|Location1.Y=2706.167mil|Location2.Y=2713.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R13-1(60.071mm,68.834mm) on Multi-Layer And Track (60.706mm,68.834mm)(61.976mm,68.834mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2798.677mil|Location2.X=2806.344mil|Location1.Y=2710.167mil|Location2.Y=2717.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2798.677mil|Location2.X=2806.344mil|Location1.Y=2710.167mil|Location2.Y=2717.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R13-2(72.263mm,68.961mm) on Multi-Layer And Track (70.307mm,68.936mm)(71.272mm,68.936mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1326.16mil|Location2.X=1333.827mil|Location1.Y=2331.157mil|Location2.Y=2338.824mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1326.16mil|Location2.X=1333.827mil|Location1.Y=2331.157mil|Location2.Y=2338.824mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R14-1(34.036mm,60.452mm) on Multi-Layer And Text "C3" (32.004mm,57.785mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1336.167mil|Location2.X=1343.833mil|Location1.Y=2401.167mil|Location2.Y=2408.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1336.167mil|Location2.X=1343.833mil|Location1.Y=2401.167mil|Location2.Y=2408.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R14-1(34.036mm,60.452mm) on Multi-Layer And Track (34.036mm,61.087mm)(34.036mm,62.357mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1332.167mil|Location2.X=1339.833mil|Location1.Y=2813.647mil|Location2.Y=2821.314mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1332.167mil|Location2.X=1339.833mil|Location1.Y=2813.647mil|Location2.Y=2821.314mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R14-2(33.909mm,72.644mm) on Multi-Layer And Track (33.934mm,70.688mm)(33.934mm,71.653mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4483.271mil|Location2.X=4490.937mil|Location1.Y=2881.167mil|Location2.Y=2888.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4483.271mil|Location2.X=4490.937mil|Location1.Y=2881.167mil|Location2.Y=2888.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R2-1(114.681mm,74.676mm) on Multi-Layer And Track (109.474mm,73.279mm)(119.634mm,73.279mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4483.271mil|Location2.X=4490.937mil|Location1.Y=1991.167mil|Location2.Y=1998.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4483.271mil|Location2.X=4490.937mil|Location1.Y=1991.167mil|Location2.Y=1998.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R2-2(114.681mm,49.276mm) on Multi-Layer And Track (109.474mm,50.673mm)(119.634mm,50.673mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=3286.167mil|Location2.Y=3293.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=3286.167mil|Location2.Y=3293.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R3-1(102.108mm,82.296mm) on Multi-Layer And Track (102.108mm,83.566mm)(102.108mm,84.519mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=3286.167mil|Location2.Y=3293.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=3286.167mil|Location2.Y=3293.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R3-1(102.108mm,82.296mm) on Multi-Layer And Track (102.108mm,83.566mm)(102.108mm,84.519mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=3977.112mil|Location2.Y=3984.778mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=3977.112mil|Location2.Y=3984.778mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R3-2(102.108mm,102.616mm) on Multi-Layer And Track (102.108mm,100.394mm)(102.108mm,101.346mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=3977.112mil|Location2.Y=3984.778mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=3977.112mil|Location2.Y=3984.778mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R3-2(102.108mm,102.616mm) on Multi-Layer And Track (102.108mm,100.394mm)(102.108mm,101.346mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=2181.167mil|Location2.Y=2188.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=2181.167mil|Location2.Y=2188.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R4-1(102.108mm,54.229mm) on Multi-Layer And Track (102.108mm,55.499mm)(102.108mm,56.452mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=2181.167mil|Location2.Y=2188.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=2181.167mil|Location2.Y=2188.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R4-1(102.108mm,54.229mm) on Multi-Layer And Track (102.108mm,55.499mm)(102.108mm,56.452mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=2872.112mil|Location2.Y=2879.778mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=2872.112mil|Location2.Y=2879.778mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R4-2(102.108mm,74.549mm) on Multi-Layer And Track (102.108mm,72.326mm)(102.108mm,73.279mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=2872.112mil|Location2.Y=2879.778mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4016.167mil|Location2.X=4023.833mil|Location1.Y=2872.112mil|Location2.Y=2879.778mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R4-2(102.108mm,74.549mm) on Multi-Layer And Track (102.108mm,72.326mm)(102.108mm,73.279mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2406.167mil|Location2.X=2413.833mil|Location1.Y=3758.725mil|Location2.Y=3766.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2406.167mil|Location2.X=2413.833mil|Location1.Y=3758.725mil|Location2.Y=3766.392mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R5-1(61.214mm,96.647mm) on Multi-Layer And Track (61.214mm,94.742mm)(61.214mm,96.012mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2410.167mil|Location2.X=2417.833mil|Location1.Y=3360.167mil|Location2.Y=3367.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2410.167mil|Location2.X=2417.833mil|Location1.Y=3360.167mil|Location2.Y=3367.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R5-2(61.341mm,84.455mm) on Multi-Layer And Track (61.316mm,85.446mm)(61.316mm,86.411mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2786.167mil|Location2.X=2793.833mil|Location1.Y=2068.725mil|Location2.Y=2076.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2786.167mil|Location2.X=2793.833mil|Location1.Y=2068.725mil|Location2.Y=2076.392mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R6-1(70.866mm,53.721mm) on Multi-Layer And Track (70.866mm,51.816mm)(70.866mm,53.086mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2790.167mil|Location2.X=2797.833mil|Location1.Y=1670.167mil|Location2.Y=1677.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2790.167mil|Location2.X=2797.833mil|Location1.Y=1670.167mil|Location2.Y=1677.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R6-2(70.993mm,41.529mm) on Multi-Layer And Track (70.968mm,42.52mm)(70.968mm,43.485mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2486.167mil|Location2.X=2493.833mil|Location1.Y=1651.167mil|Location2.Y=1658.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2486.167mil|Location2.X=2493.833mil|Location1.Y=1651.167mil|Location2.Y=1658.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R7-1(63.246mm,41.402mm) on Multi-Layer And Track (63.246mm,42.037mm)(63.246mm,43.307mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2482.167mil|Location2.X=2489.833mil|Location1.Y=2063.647mil|Location2.Y=2071.314mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2482.167mil|Location2.X=2489.833mil|Location1.Y=2063.647mil|Location2.Y=2071.314mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R7-2(63.119mm,53.594mm) on Multi-Layer And Track (63.144mm,51.638mm)(63.144mm,52.603mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1681.167mil|Location2.X=1688.833mil|Location1.Y=2106.167mil|Location2.Y=2113.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1681.167mil|Location2.X=1688.833mil|Location1.Y=2106.167mil|Location2.Y=2113.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R8-1(42.164mm,53.594mm) on Multi-Layer And Track (42.799mm,53.594mm)(44.069mm,53.594mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2093.677mil|Location2.X=2101.344mil|Location1.Y=2110.167mil|Location2.Y=2117.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2093.677mil|Location2.X=2101.344mil|Location1.Y=2110.167mil|Location2.Y=2117.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R8-2(54.356mm,53.721mm) on Multi-Layer And Track (52.4mm,53.696mm)(53.365mm,53.696mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3043.647mil|Location2.X=3051.314mil|Location1.Y=4381.167mil|Location2.Y=4388.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3043.647mil|Location2.X=3051.314mil|Location1.Y=4381.167mil|Location2.Y=4388.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R9-1(78.486mm,111.379mm) on Multi-Layer And Track (76.581mm,111.379mm)(77.851mm,111.379mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2645.167mil|Location2.X=2652.833mil|Location1.Y=4377.167mil|Location2.Y=4384.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2645.167mil|Location2.X=2652.833mil|Location1.Y=4377.167mil|Location2.Y=4384.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad R9-2(66.294mm,111.252mm) on Multi-Layer And Track (67.285mm,111.277mm)(68.25mm,111.277mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3571.167mil|Location2.X=3578.833mil|Location1.Y=2133.725mil|Location2.Y=2141.392mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3571.167mil|Location2.X=3578.833mil|Location1.Y=2133.725mil|Location2.Y=2141.392mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad RSP-1(90.805mm,55.372mm) on Multi-Layer And Track (90.805mm,53.467mm)(90.805mm,54.737mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3575.167mil|Location2.X=3582.833mil|Location1.Y=1735.167mil|Location2.Y=1742.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3575.167mil|Location2.X=3582.833mil|Location1.Y=1735.167mil|Location2.Y=1742.833mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 0.254mm) Between Pad RSP-2(90.932mm,43.18mm) on Multi-Layer And Track (90.907mm,44.171mm)(90.907mm,45.136mm) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDGIMFOHGJB20GEKBJSR4HTENJ0NTXNBYTXQZ4R0B20HGU35WYFL2E"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=0.254mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1099.858mil|Location2.X=1111.108mil|Location1.Y=3263.259mil|Location2.Y=3274.509mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1099.858mil|Location2.X=1111.108mil|Location1.Y=3263.259mil|Location2.Y=3274.509mil|Absolute=True">Silk To Silk Clearance Constraint: (0.198mm &lt; 0.254mm) Between Arc (28.067mm,78.867mm) on Top Overlay And Text "+" (27.33mm,84.192mm) on Top Overlay Silk Text to Silk Clearance [0.198mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1150.491mil|Location2.X=1161.741mil|Location1.Y=2104.858mil|Location2.Y=2116.108mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1150.491mil|Location2.X=1161.741mil|Location1.Y=2104.858mil|Location2.Y=2116.108mil|Absolute=True">Silk To Silk Clearance Constraint: (0.198mm &lt; 0.254mm) Between Arc (33.528mm,53.594mm) on Top Overlay And Text "+" (28.203mm,52.857mm) on Top Overlay Silk Text to Silk Clearance [0.198mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1324.056mil|Location2.X=1335.306mil|Location1.Y=2264.228mil|Location2.Y=2275.478mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1324.056mil|Location2.X=1335.306mil|Location1.Y=2264.228mil|Location2.Y=2275.478mil|Absolute=True">Silk To Silk Clearance Constraint: (0.008mm &lt; 0.254mm) Between Arc (33.528mm,53.594mm) on Top Overlay And Text "C3" (32.004mm,57.785mm) on Top Overlay Silk Text to Silk Clearance [0.008mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1876.426mil|Location2.X=1889.129mil|Location1.Y=3909.132mil|Location2.Y=3920.382mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1876.426mil|Location2.X=1889.129mil|Location1.Y=3909.132mil|Location2.Y=3920.382mil|Absolute=True">Silk To Silk Clearance Constraint: (0.052mm &lt; 0.254mm) Between Arc (46.126mm,96.458mm) on Top Overlay And Text "Q9" (47.625mm,99.568mm) on Top Overlay Silk Text to Silk Clearance [0.052mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1650.491mil|Location2.X=1661.741mil|Location1.Y=4254.858mil|Location2.Y=4266.108mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1650.491mil|Location2.X=1661.741mil|Location1.Y=4254.858mil|Location2.Y=4266.108mil|Absolute=True">Silk To Silk Clearance Constraint: (0.198mm &lt; 0.254mm) Between Arc (46.228mm,108.204mm) on Top Overlay And Text "+" (40.903mm,107.467mm) on Top Overlay Silk Text to Silk Clearance [0.198mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2778.901mil|Location2.X=2790.151mil|Location1.Y=2924.546mil|Location2.Y=2935.796mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2778.901mil|Location2.X=2790.151mil|Location1.Y=2924.546mil|Location2.Y=2935.796mil|Absolute=True">Silk To Silk Clearance Constraint: (0.198mm &lt; 0.254mm) Between Arc (70.739mm,77.089mm) on Top Overlay And Text "+" (71.476mm,73.264mm) on Top Overlay Silk Text to Silk Clearance [0.198mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3609.858mil|Location2.X=3621.108mil|Location1.Y=2643.259mil|Location2.Y=2654.509mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3609.858mil|Location2.X=3621.108mil|Location1.Y=2643.259mil|Location2.Y=2654.509mil|Absolute=True">Silk To Silk Clearance Constraint: (0.198mm &lt; 0.254mm) Between Arc (91.821mm,63.119mm) on Top Overlay And Text "+" (91.084mm,68.444mm) on Top Overlay Silk Text to Silk Clearance [0.198mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3361.18mil|Location2.X=3368.846mil|Location1.Y=3326.176mil|Location2.Y=3333.843mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3361.18mil|Location2.X=3368.846mil|Location1.Y=3326.176mil|Location2.Y=3333.843mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 0.254mm) Between Text "D1" (85.471mm,84.582mm) on Top Overlay And Track (83.947mm,84.455mm)(89.027mm,84.455mm) on Top Overlay Silk Text to Silk Clearance [0mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3364.391mil|Location2.X=3375.641mil|Location1.Y=3136.13mil|Location2.Y=3147.38mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3364.391mil|Location2.X=3375.641mil|Location1.Y=3136.13mil|Location2.Y=3147.38mil|Absolute=True">Silk To Silk Clearance Constraint: (0.165mm &lt; 0.254mm) Between Text "D2" (85.598mm,80.01mm) on Top Overlay And Track (83.82mm,79.629mm)(88.9mm,79.629mm) on Top Overlay Silk Text to Silk Clearance [0.165mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3364.391mil|Location2.X=3375.641mil|Location1.Y=3212.62mil|Location2.Y=3223.87mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3364.391mil|Location2.X=3375.641mil|Location1.Y=3212.62mil|Location2.Y=3223.87mil|Absolute=True">Silk To Silk Clearance Constraint: (0.165mm &lt; 0.254mm) Between Text "D2" (85.598mm,80.01mm) on Top Overlay And Track (83.947mm,81.915mm)(89.027mm,81.915mm) on Top Overlay Silk Text to Silk Clearance [0.165mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3453.375mil|Location2.X=3464.625mil|Location1.Y=3136.13mil|Location2.Y=3147.38mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3453.375mil|Location2.X=3464.625mil|Location1.Y=3136.13mil|Location2.Y=3147.38mil|Absolute=True">Silk To Silk Clearance Constraint: (0.165mm &lt; 0.254mm) Between Text "D2" (85.598mm,80.01mm) on Top Overlay And Track (87.859mm,77.165mm)(87.859mm,79.629mm) on Top Overlay Silk Text to Silk Clearance [0.165mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3394.391mil|Location2.X=3405.641mil|Location1.Y=2921.13mil|Location2.Y=2932.38mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3394.391mil|Location2.X=3405.641mil|Location1.Y=2921.13mil|Location2.Y=2932.38mil|Absolute=True">Silk To Silk Clearance Constraint: (0.165mm &lt; 0.254mm) Between Text "D3" (86.36mm,74.549mm) on Top Overlay And Track (83.82mm,74.168mm)(88.9mm,74.168mm) on Top Overlay Silk Text to Silk Clearance [0.165mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3489.785mil|Location2.X=3501.977mil|Location1.Y=2921.256mil|Location2.Y=2932.506mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3489.785mil|Location2.X=3501.977mil|Location1.Y=2921.256mil|Location2.Y=2932.506mil|Absolute=True">Silk To Silk Clearance Constraint: (0.242mm &lt; 0.254mm) Between Text "D3" (86.36mm,74.549mm) on Top Overlay And Track (88.9mm,71.628mm)(88.9mm,74.168mm) on Top Overlay Silk Text to Silk Clearance [0.242mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2774.391mil|Location2.X=2785.641mil|Location1.Y=3958.63mil|Location2.Y=3969.88mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2774.391mil|Location2.X=2785.641mil|Location1.Y=3958.63mil|Location2.Y=3969.88mil|Absolute=True">Silk To Silk Clearance Constraint: (0.038mm &lt; 0.254mm) Between Text "D5" (70.612mm,100.838mm) on Top Overlay And Track (67.691mm,100.584mm)(72.771mm,100.584mm) on Top Overlay Silk Text to Silk Clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2859.375mil|Location2.X=2870.625mil|Location1.Y=3958.63mil|Location2.Y=3969.88mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2859.375mil|Location2.X=2870.625mil|Location1.Y=3958.63mil|Location2.Y=3969.88mil|Absolute=True">Silk To Silk Clearance Constraint: (0.038mm &lt; 0.254mm) Between Text "D5" (70.612mm,100.838mm) on Top Overlay And Track (72.771mm,98.044mm)(72.771mm,100.584mm) on Top Overlay Silk Text to Silk Clearance [0.038mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2690.117mil|Location2.X=2701.367mil|Location1.Y=3599.365mil|Location2.Y=3610.615mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2690.117mil|Location2.X=2701.367mil|Location1.Y=3599.365mil|Location2.Y=3610.615mil|Absolute=True">Silk To Silk Clearance Constraint: (0.039mm &lt; 0.254mm) Between Text "D7" (65.786mm,90.043mm) on Top Overlay And Track (68.58mm,88.392mm)(68.58mm,93.472mm) on Top Overlay Silk Text to Silk Clearance [0.039mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4379.378mil|Location2.X=4390.628mil|Location1.Y=4257.12mil|Location2.Y=4268.37mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4379.378mil|Location2.X=4390.628mil|Location1.Y=4257.12mil|Location2.Y=4268.37mil|Absolute=True">Silk To Silk Clearance Constraint: (0.14mm &lt; 0.254mm) Between Text "Q1" (110.617mm,106.553mm) on Top Overlay And Track (109.83mm,108.433mm)(119.38mm,108.433mm) on Top Overlay Silk Text to Silk Clearance [0.14mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3300.649mil|Location2.X=3311.899mil|Location1.Y=3631.099mil|Location2.Y=3642.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3300.649mil|Location2.X=3311.899mil|Location1.Y=3631.099mil|Location2.Y=3642.349mil|Absolute=True">Silk To Silk Clearance Constraint: (0.09mm &lt; 0.254mm) Between Text "Q5" (81.534mm,92.456mm) on Top Overlay And Track (84.074mm,87.122mm)(84.074mm,92.278mm) on Top Overlay Silk Text to Silk Clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3300.649mil|Location2.X=3311.899mil|Location1.Y=3631.099mil|Location2.Y=3642.349mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3300.649mil|Location2.X=3311.899mil|Location1.Y=3631.099mil|Location2.Y=3642.349mil|Absolute=True">Silk To Silk Clearance Constraint: (0.09mm &lt; 0.254mm) Between Text "Q5" (81.534mm,92.456mm) on Top Overlay And Track (84.074mm,92.278mm)(84.703mm,92.719mm) on Top Overlay Silk Text to Silk Clearance [0.09mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1410.543mil|Location2.X=1421.793mil|Location1.Y=2564.385mil|Location2.Y=2575.635mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1410.543mil|Location2.X=1421.793mil|Location1.Y=2564.385mil|Location2.Y=2575.635mil|Absolute=True">Silk To Silk Clearance Constraint: (0.196mm &lt; 0.254mm) Between Text "R12" (36.196mm,65.278mm) on Top Overlay And Track (35.784mm,62.357mm)(35.784mm,70.688mm) on Top Overlay Silk Text to Silk Clearance [0.196mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1849.391mil|Location2.X=1860.641mil|Location1.Y=2191.13mil|Location2.Y=2202.38mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1849.391mil|Location2.X=1860.641mil|Location1.Y=2191.13mil|Location2.Y=2202.38mil|Absolute=True">Silk To Silk Clearance Constraint: (0.165mm &lt; 0.254mm) Between Text "R8" (47.117mm,56.007mm) on Top Overlay And Track (44.069mm,55.626mm)(52.4mm,55.626mm) on Top Overlay Silk Text to Silk Clearance [0.165mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2189.394mil|Location2.X=2200.644mil|Location1.Y=4426.13mil|Location2.Y=4437.38mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=D:\DUT_SV3\20w_audio_power_amplifier\pcb\pcb_ocl_vs\PCB2.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2189.394mil|Location2.X=2200.644mil|Location1.Y=4426.13mil|Location2.Y=4437.38mil|Absolute=True">Silk To Silk Clearance Constraint: (0.165mm &lt; 0.254mm) Between Text "VR3" (55.246mm,112.776mm) on Top Overlay And Track (55.372mm,112.395mm)(60.452mm,112.395mm) on Top Overlay Silk Text to Silk Clearance [0.165mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
