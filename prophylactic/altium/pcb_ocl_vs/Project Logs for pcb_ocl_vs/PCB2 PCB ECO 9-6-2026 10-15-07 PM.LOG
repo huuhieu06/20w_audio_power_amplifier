@@ -1,0 +1,5 @@
+Change component parameters: Designator = "R3" ("R3"); Footprint = "RES-1/4W-SMALL"; UniqueID = "\UXFLLQSR" ("\UXFLLQSR")
+Change component parameters (AddParameter): Name = "Value"; Value = "R2W - 47"; VariantName = "[No Variations]"
+Change component parameters: Designator = "R4" ("R4"); Footprint = "RES-1/4W-SMALL"; UniqueID = "\RVBHJRFY" ("\RVBHJRFY")
+Change component parameters (AddParameter): Name = "Value"; Value = "R2W - 47"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetQ7_1 Pin=REE-1

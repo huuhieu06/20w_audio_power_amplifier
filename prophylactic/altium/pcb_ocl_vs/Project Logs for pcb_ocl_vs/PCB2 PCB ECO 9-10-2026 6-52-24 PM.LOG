@@ -1,0 +1,5 @@
+Removed Pin From Net: NetName=NetQ9_2 Pin=Q7-1
+Change Component Designator: OldDesignator=RSP NewDesignator=RL
+Added Pin To Net: NetName=NetQ7_1 Pin=Q7-1
+Added Pin To Net: NetName=NetQ7_1 Pin=REE-1
+Added Member To Class: ClassName=Sheet2 Member=Component RL 4.2

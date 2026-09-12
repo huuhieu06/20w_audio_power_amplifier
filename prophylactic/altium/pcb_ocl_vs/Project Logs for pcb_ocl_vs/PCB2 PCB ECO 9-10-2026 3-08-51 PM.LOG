@@ -1,0 +1,5 @@
+Change Component Comment : Designator=RRR Old Comment=2W Res Power New Comment=220
+Change Component Comment : Designator=RRRR Old Comment=2W Res Power New Comment=220
+Change Component Designator: OldDesignator=RRR NewDesignator=R4
+Change Component Designator: OldDesignator=RRRR NewDesignator=R3
+Added Pin To Net: NetName=NetQ9_2 Pin=REE-1

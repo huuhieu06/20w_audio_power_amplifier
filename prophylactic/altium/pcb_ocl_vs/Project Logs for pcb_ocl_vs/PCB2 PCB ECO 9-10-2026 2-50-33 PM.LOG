@@ -1,0 +1,13 @@
+Removed Pin From Net: NetName=NetC8_2 Pin=RL-1
+Removed Pin From Net: NetName=GND Pin=RL-2
+Removed Member From Class: ClassName=Sheet2 Member=RL
+Added Component: Designator=RSP(RES-1/2W)
+Add component (AddParameter): Name = "Class"; Value = "Passive"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "Generic Components"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "08/06/2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Hobart Technology Centre"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SubClass"; Value = "R"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetQ7_1 Pin=REE-1
+Added Pin To Net: NetName=NetC8_2 Pin=RSP-1
+Added Pin To Net: NetName=GND Pin=RSP-2
+Added Member To Class: ClassName=Sheet2 Member=Component RSP 4.2

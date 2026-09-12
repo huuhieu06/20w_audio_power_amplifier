@@ -1,0 +1,28 @@
+Removed Pin From Net: NetName=NetQ7_1 Pin=R11-1
+Removed Pin From Net: NetName=NetQ8_1 Pin=R12-1
+Removed Pin From Net: NetName=NetQ7_3 Pin=REE-1
+Removed Pin From Net: NetName=NetQ9_1 Pin=REE-2
+Removed Pin From Net: NetName=NetQ8_3 Pin=REE-3
+Removed Pin From Net: NetName=NetQ9_3 Pin=VR3-3
+Change component parameters: Designator = "Q5" ("Q5"); Footprint = "TO92"; UniqueID = "\CZUHRNGT" ("\CZUHRNGT")
+Change component parameters (AddParameter): Name = "Value"; Value = "A1015"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q6" ("Q6"); Footprint = "TO92127P520H787-3"; UniqueID = "\VPIMUDEJ" ("\VPIMUDEJ")
+Change component parameters (AddParameter): Name = "Code_JEDEC"; Value = "TO-92A"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "DatasheetDocument"; Value = "1997"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "LatestRevisionDate"; Value = "15-Jan-2003"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "LatestRevisionNote"; Value = "PCB Footprint 'BCY-W3/D4.7' replaced"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "PackageReference"; Value = "TO-92A"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Published"; Value = "8-Jun-2000"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q7" ("Q7"); Footprint = "TO92"; UniqueID = "\RAUPVWCM" ("\RAUPVWCM")
+Change component parameters (AddParameter): Name = "Value"; Value = "A1015"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q8" ("Q8"); Footprint = "TO92"; UniqueID = "\FMDPZRAY" ("\FMDPZRAY")
+Change component parameters (AddParameter): Name = "Value"; Value = "A1015"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q9" ("Q9"); Footprint = "TO92"; UniqueID = "\GHJSEMUO" ("\GHJSEMUO")
+Change component parameters (AddParameter): Name = "Value"; Value = "A1015"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetQ7_3 Pin=R11-1
+Added Pin To Net: NetName=NetQ8_3 Pin=R12-1
+Added Pin To Net: NetName=NetQ7_1 Pin=REE-1
+Added Pin To Net: NetName=NetQ9_3 Pin=REE-1
+Added Pin To Net: NetName=NetQ8_1 Pin=REE-3
+Added Pin To Net: NetName=NetQ9_1 Pin=VR3-3

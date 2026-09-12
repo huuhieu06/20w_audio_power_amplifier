@@ -1,0 +1,7 @@
+Change Component Comment : Designator=REE Old Comment=10K New Comment=100
+Added Component: Designator=R3(RES-1/4W-SMALL)
+Add component (AddParameter): Name = "Value"; Value = "R2W - 47"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetQ1_1 Pin=R3-1
+Added Pin To Net: NetName=NetC8_1 Pin=R3-2
+Added Pin To Net: NetName=NetQ9_3 Pin=REE-1
+Added Member To Class: ClassName=Sheet2 Member=Component R3 220

@@ -1,0 +1,23 @@
+Removed Pin From Net: NetName=NetD4_1 Pin=DC-1
+Removed Pin From Net: NetName=GND Pin=DC-2
+Removed Pin From Net: NetName=NetC2_2 Pin=DC-3
+Removed Pin From Net: NetName=NetQ9_2 Pin=Q7-1
+Removed Member From Class: ClassName=Sheet2 Member=DC
+Added Component: Designator=HD1(HED3)
+Add component (AddParameter): Name = "Value"; Value = "Header 3"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetD4_1 Pin=HD1-1
+Added Pin To Net: NetName=NetC2_2 Pin=HD1-2
+Added Pin To Net: NetName=GND Pin=HD1-3
+Added Pin To Net: NetName=NetQ7_1 Pin=Q7-1
+Added Pin To Net: NetName=NetQ7_1 Pin=REE-1
+Added Member To Class: ClassName=Sheet2 Member=Component Audio Header 2_1
+Added Member To Class: ClassName=Sheet2 Member=Component C5 4.7uF
+Added Member To Class: ClassName=Sheet2 Member=Component HD1 Header 3
+Added Member To Class: ClassName=Sheet2 Member=Component R3 220
+Added Member To Class: ClassName=Sheet2 Member=Component R4 220
+Added Member To Class: ClassName=Sheet2 Member=Component RL 4.2
+Added Member To Class: ClassName=Sheet2 Member=Component  1K
+Added Member To Class: ClassName=Sheet2 Member=Component VR1 200
+Added Member To Class: ClassName=Sheet2 Member=Component VR2 100
+Added Member To Class: ClassName=Sheet2 Member=Component VR3 1K
+Added Member To Class: ClassName=Sheet2 Member=Component VR4 20K

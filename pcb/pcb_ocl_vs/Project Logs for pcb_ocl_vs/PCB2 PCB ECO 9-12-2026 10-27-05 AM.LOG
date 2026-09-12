@@ -1,0 +1,5 @@
+Change Component Designator: OldDesignator=C7 NewDesignator=C2
+Added Pin To Net: NetName=NetQ9_2 Pin=REE-1
+Change Net Name : Old Net Name=NetC7_1 New Net Name=NetC2_1
+Change Net Name : Old Net Name=NetC7_2 New Net Name=NetC2_2
+Added Member To Class: ClassName=Sheet2 Member=Component C2 330uF

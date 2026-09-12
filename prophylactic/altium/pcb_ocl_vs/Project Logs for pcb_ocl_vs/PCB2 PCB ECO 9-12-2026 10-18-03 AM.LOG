@@ -1,0 +1,4 @@
+Change Component Footprint: Designator=C7 Old Footprint=CA-ALU-2.54 New Footprint=CN1.5
+Change component parameters: Designator = "C7" ("C7"); Footprint = "CA-ALU-2.54"; UniqueID = "\LCGAAMZM" ("\LCGAAMZM")
+Change component parameters (AddParameter): Name = "Value"; Value = "0.01uF"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetQ9_2 Pin=REE-1

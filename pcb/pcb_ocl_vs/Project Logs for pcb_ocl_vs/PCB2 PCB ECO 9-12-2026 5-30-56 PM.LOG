@@ -1,0 +1,4 @@
+Change Component Footprint: Designator=R14 Old Footprint=RES-1/2W New Footprint=RES-1/4W-SMALL
+Added Pin To Net: NetName=NetQ9_2 Pin=REE-1
+Added Member To Class: ClassName=Sheet2 Member=Component R5 1.5k
+Added Member To Class: ClassName=Sheet2 Member=Component R10 810

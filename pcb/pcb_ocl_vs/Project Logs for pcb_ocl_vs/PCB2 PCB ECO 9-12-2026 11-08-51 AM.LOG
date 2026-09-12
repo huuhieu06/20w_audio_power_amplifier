@@ -1,0 +1,19 @@
+Removed Pin From Net: NetName=GND Pin=C3-1
+Removed Pin From Net: NetName=NetC3_2 Pin=C3-2
+Added Pin To Net: NetName=NetC3_2 Pin=C3-1
+Added Pin To Net: NetName=GND Pin=C3-2
+Added Pin To Net: NetName=NetQ7_1 Pin=Q7-1
+Added Pin To Net: NetName=NetQ7_1 Pin=REE-1
+Change Net Name : Old Net Name=NetC3_2 New Net Name=NetC3_1
+Added Member To Class: ClassName=Sheet2 Member=Component C1 100uF
+Added Member To Class: ClassName=Sheet2 Member=Component C2 330uF
+Added Member To Class: ClassName=Sheet2 Member=Component C3 100uF
+Added Member To Class: ClassName=Sheet2 Member=Component C4 100uF
+Added Member To Class: ClassName=Sheet2 Member=Component C7 200pF
+Added Member To Class: ClassName=Sheet2 Member=Component C8 625nF
+Added Member To Class: ClassName=Sheet2 Member=Component DC Header 3
+Added Member To Class: ClassName=Sheet2 Member=Component  1K
+Added Member To Class: ClassName=Sheet2 Member=Component VR1 200
+Added Member To Class: ClassName=Sheet2 Member=Component VR2 100
+Added Member To Class: ClassName=Sheet2 Member=Component VR3 1K
+Added Member To Class: ClassName=Sheet2 Member=Component VR4 20K

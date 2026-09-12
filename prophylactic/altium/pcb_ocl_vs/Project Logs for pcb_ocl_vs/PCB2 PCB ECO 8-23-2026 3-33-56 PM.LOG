@@ -1,0 +1,6 @@
+Added Component: Designator=Q2(TO220-123)
+Add component (AddParameter): Name = "Value"; Value = "TIP41C"; VariantName = "[No Variations]"
+Added Component: Designator=Q3(TO220-123)
+Add component (AddParameter): Name = "Value"; Value = "TIP42C"; VariantName = "[No Variations]"
+Added Member To Class: ClassName=Sheet2 Member=Component Q2 TIP41C
+Added Member To Class: ClassName=Sheet2 Member=Component Q3 TIP42C

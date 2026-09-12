@@ -1,0 +1,5 @@
+Added Component: Designator=QB1(TO247+LageHeatsink)
+Add component (AddParameter): Name = "Value"; Value = "D718"; VariantName = "[No Variations]"
+Add component: Footprint Not Found RVAR
+Added Member To Class: ClassName=Sheet2 Member=Component QB1 D718
+Add Class Member: Failed to add class member : Component R7 20K
