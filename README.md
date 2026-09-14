@@ -16,7 +16,8 @@
 ## 🛠️ Design Tools
 
 - **Altium Designer** – Schematic and PCB design
-- **Proteus 8 Professional** – Circuit operation simulation and testing
+- **Proteus 8 Professional** – Testing
+- **LTSpice** – Circuit operation simulation 
 - **Git/GitHub** – Source code and documentation management
 
 ## 📁 Project structure
