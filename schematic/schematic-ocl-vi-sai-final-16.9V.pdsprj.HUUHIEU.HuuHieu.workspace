@@ -3,24 +3,31 @@
  <FRAME activewindow="0">
   <PLACEMENT>2c0000000200000003000000ffffffffffffffffffffffffffffffff000000001200000044040000d0020000</PLACEMENT>
   <WINDOW type="default" module="ISIS">
-   <editor metric="0" gridmajor="25400000" mode="00000016" zoom="0" scale="64" flipped="0" gridminor="508000" gridmode="16" snapidx="2" snap="254000" xcursor="0" orgmode="0" snaprange="198437">
+   <editor metric="0" gridmajor="2540000" mode="00000016" zoom="0" scale="138" flipped="0" gridminor="254000" gridmode="16" snapidx="2" snap="254000" xcursor="0" orgmode="0" snaprange="127000">
     <world y1="-8890000" x1="-12700000" y2="8890000" x2="12700000"/>
-    <centre x="2286000" y="-508000"/>
+    <centre x="6858000" y="-4826000"/>
     <origin x="0" y="0"/>
    </editor>
   </WINDOW>
+  <WINDOW type="VIEW3D" module="VIEW3D">
+   <camera>
+    <position x="0" y="-3521977" z="3521977"/>
+    <focus x="0" y="0" z="0"/>
+    <up x="0" y="707106" z="707106"/>
+   </camera>
+  </WINDOW>
  </FRAME>
  <MODULE name="ARES">
-  <editor metric="1" gridmajor="0" mode="00000000" zoom="10" scale="10" flipped="0" gridminor="0" gridmode="32" snapidx="3" snap="0" xcursor="0" orgmode="0" snaprange="0">
+  <editor metric="1" gridmajor="10000000" mode="00000000" zoom="-1" scale="186" flipped="0" gridminor="250000" gridmode="32" snapidx="3" snap="250000" xcursor="0" orgmode="0" snaprange="125000">
    <world y1="-12700000" x1="-15240000" y2="12700000" x2="15240000"/>
-   <centre x="0" y="0"/>
+   <centre x="0" y="6350"/>
    <origin x="0" y="0"/>
   </editor>
  </MODULE>
  <MODULE name="ISIS">
-  <editor metric="0" gridmajor="25400000" mode="00000016" zoom="0" scale="64" flipped="0" gridminor="508000" gridmode="16" snapidx="2" snap="254000" xcursor="0" orgmode="0" snaprange="198437">
+  <editor metric="0" gridmajor="2540000" mode="00000016" zoom="0" scale="138" flipped="0" gridminor="254000" gridmode="16" snapidx="2" snap="254000" xcursor="0" orgmode="0" snaprange="127000">
    <world y1="-8890000" x1="-12700000" y2="8890000" x2="12700000"/>
-   <centre x="2286000" y="-508000"/>
+   <centre x="6858000" y="-4826000"/>
    <origin x="0" y="0"/>
   </editor>
  </MODULE>
@@ -55,6 +62,9 @@
     </PROPERTIES>
    </POPUP>
    <POPUP w="695" x="475" flags="00000000" y="163" h="453" pid="0" iid="28">
+    <PROPERTIES/>
+   </POPUP>
+   <POPUP w="695" x="68" flags="00000000" y="129" h="453" pid="0" iid="14">
     <PROPERTIES/>
    </POPUP>
   </PWI>

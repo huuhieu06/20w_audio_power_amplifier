@@ -1,0 +1,9 @@
+Change Component Footprint: Designator=Q1 Old Footprint=TO220-123 New Footprint=TO247
+Change Component Footprint: Designator=Q2 Old Footprint=TO220-123 New Footprint=TO247
+Change Component Comment : Designator=Q1 Old Comment=BD911 New Comment=2SD718
+Change Component Comment : Designator=Q2 Old Comment=BD912 New Comment=2SB688
+Change component parameters: Designator = "Q1" ("Q1"); Footprint = "TO220-123"; UniqueID = "\JWYYCEKD" ("\JWYYCEKD")
+Change component parameters (AddParameter): Name = "Value"; Value = "D718"; VariantName = "[No Variations]"
+Change component parameters: Designator = "Q2" ("Q2"); Footprint = "TO220-123"; UniqueID = "\RXJYHLLT" ("\RXJYHLLT")
+Change component parameters (AddParameter): Name = "Value"; Value = "B688"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetQ7_1 Pin=REE-1
