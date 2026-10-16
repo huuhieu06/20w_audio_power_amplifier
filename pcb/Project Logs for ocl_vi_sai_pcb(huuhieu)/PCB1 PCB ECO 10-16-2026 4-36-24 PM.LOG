@@ -1,0 +1,61 @@
+Removed Pin From Net: NetName=NetC7_2 Pin=Q6-2
+Removed Pin From Net: NetName=NetC3_1 Pin=Q6-3
+Removed Pin From Net: NetName=NetC1_2 Pin=Q7-1
+Removed Pin From Net: NetName=NetQ7_1 Pin=Q7-3
+Removed Pin From Net: NetName=NetQ9_2 Pin=REE-2
+Added Component: Designator=Q10(TO92-123)
+Add component (AddParameter): Name = "Value"; Value = "C1815"; VariantName = "[No Variations]"
+Added Component: Designator=Q11(QTO-92)
+Add component (AddParameter): Name = "Value"; Value = "A1015"; VariantName = "[No Variations]"
+Added Component: Designator=R15(RES-1/4W-SMALL)
+Add component (AddParameter): Name = "Class"; Value = "Passive"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "Generic Components"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "08/06/2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Hobart Technology Centre"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SubClass"; Value = "R"; VariantName = "[No Variations]"
+Added Component: Designator=R16(RES-1/4W-SMALL)
+Add component (AddParameter): Name = "Class"; Value = "Passive"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "Generic Components"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "08/06/2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Hobart Technology Centre"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SubClass"; Value = "R"; VariantName = "[No Variations]"
+Added Component: Designator=R17(RES-1/4W-SMALL)
+Add component (AddParameter): Name = "Class"; Value = "Passive"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "Generic Components"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "08/06/2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Hobart Technology Centre"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SubClass"; Value = "R"; VariantName = "[No Variations]"
+Added Component: Designator=R18(RES-1/4W-SMALL)
+Add component (AddParameter): Name = "Class"; Value = "Passive"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "Generic Components"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "08/06/2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Hobart Technology Centre"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SubClass"; Value = "R"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetC3_1 Pin=Q6-2
+Added Pin To Net: NetName=NetC7_2 Pin=Q6-3
+Added Pin To Net: NetName=NetQ7_1 Pin=Q7-1
+Added Pin To Net: NetName=NetC1_2 Pin=Q7-3
+Added Pin To Net: NetName=NetD1_1 Pin=Q10-3
+Added Pin To Net: NetName=NetC7_2 Pin=Q11-2
+Added Pin To Net: NetName=NetC8_2 Pin=R15-2
+Added Pin To Net: NetName=NetC8_2 Pin=R16-1
+Added Pin To Net: NetName=NetQ1_3 Pin=R17-2
+Added Pin To Net: NetName=NetQ2_3 Pin=R18-2
+Added Pin To Net: NetName=NetQ9_2 Pin=REE-1
+Added Pin To Net: NetName=NetQ10_1 Pin=Q10-1
+Added Pin To Net: NetName=NetQ10_1 Pin=Q11-1
+Added Net: Name=NetQ10_1
+Added Pin To Net: NetName=NetQ10_2 Pin=Q10-2
+Added Pin To Net: NetName=NetQ10_2 Pin=R15-1
+Added Pin To Net: NetName=NetQ10_2 Pin=R17-1
+Added Net: Name=NetQ10_2
+Added Pin To Net: NetName=NetQ11_3 Pin=Q11-3
+Added Pin To Net: NetName=NetQ11_3 Pin=R16-2
+Added Pin To Net: NetName=NetQ11_3 Pin=R18-1
+Added Net: Name=NetQ11_3
+Added Member To Class: ClassName=Sheet1 Member=Component Q10 2SC1815
+Added Member To Class: ClassName=Sheet1 Member=Component Q11 2SA1013
+Added Member To Class: ClassName=Sheet1 Member=Component R15 1.5k
+Added Member To Class: ClassName=Sheet1 Member=Component R16 1.5k
+Added Member To Class: ClassName=Sheet1 Member=Component R17 1.5k
+Added Member To Class: ClassName=Sheet1 Member=Component R18 1.5k

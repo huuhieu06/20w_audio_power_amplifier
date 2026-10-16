@@ -1,0 +1,25 @@
+Removed Pin From Net: NetName=NetQ7_2 Pin=C7-1
+Removed Pin From Net: NetName=NetD5_2 Pin=Q5-2
+Removed Pin From Net: NetName=NetD1_1 Pin=Q5-3
+Removed Pin From Net: NetName=NetQ7_2 Pin=Q6-2
+Removed Pin From Net: NetName=NetC1_2 Pin=Q7-2
+Removed Pin From Net: NetName=NetQ7_2 Pin=Q7-3
+Removed Pin From Net: NetName=NetQ8_2 Pin=Q8-2
+Removed Pin From Net: NetName=NetD7_2 Pin=Q9-2
+Removed Pin From Net: NetName=NetQ9_2 Pin=Q9-3
+Removed Pin From Net: NetName=NetQ9_2 Pin=REE-2
+Change Component Comment : Designator=C1 Old Comment=0.22uF New Comment=0.33uF
+Added Pin To Net: NetName=NetC3_1 Pin=C7-1
+Added Pin To Net: NetName=NetD1_1 Pin=Q5-2
+Added Pin To Net: NetName=NetD5_2 Pin=Q5-3
+Added Pin To Net: NetName=NetC3_1 Pin=Q6-2
+Added Pin To Net: NetName=NetQ7_2 Pin=Q7-2
+Added Pin To Net: NetName=NetC1_2 Pin=Q7-3
+Added Pin To Net: NetName=NetQ8_2 Pin=Q8-3
+Added Pin To Net: NetName=NetQ9_2 Pin=Q9-2
+Added Pin To Net: NetName=NetD7_2 Pin=Q9-3
+Added Pin To Net: NetName=NetQ9_2 Pin=REE-1
+Change Net Name : Old Net Name=NetQ8_2 New Net Name=NetQ8_3
+Added Pin To Net: NetName=NetQ8_2 Pin=Q8-2
+Added Pin To Net: NetName=NetQ8_2 Pin=R12-1
+Added Net: Name=NetQ8_2
