@@ -1,0 +1,14 @@
+Removed Pin From Net: NetName=NetC3_1 Pin=C7-1
+Removed Pin From Net: NetName=NetC7_2 Pin=Q6-2
+Removed Pin From Net: NetName=NetC3_1 Pin=Q6-3
+Removed Pin From Net: NetName=NetD1_1 Pin=Q10-2
+Removed Pin From Net: NetName=NetQ10_2 Pin=Q10-3
+Added Pin To Net: NetName=NetC7_2 Pin=Q6-3
+Added Pin To Net: NetName=NetQ10_2 Pin=Q10-2
+Added Pin To Net: NetName=NetD1_1 Pin=Q10-3
+Added Pin To Net: NetName=NetQ9_2 Pin=REE-1
+Added Pin To Net: NetName=NetC7_1 Pin=C7-1
+Added Pin To Net: NetName=NetC7_1 Pin=Q6-2
+Added Pin To Net: NetName=NetC7_1 Pin=Q7-2
+Added Pin To Net: NetName=NetC7_1 Pin=R11-1
+Added Net: Name=NetC7_1

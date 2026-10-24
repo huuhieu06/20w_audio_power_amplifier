@@ -1,0 +1,12 @@
+Change Component Comment : Designator=C1 Old Comment=22000uF/450V New Comment=22000uF
+Change Component Comment : Designator=C2 Old Comment=22000uF/450V New Comment=22000uF
+Added Component: Designator=C3(CN4)
+Add component (AddParameter): Name = "Value"; Value = "0.47uF"; VariantName = "[No Variations]"
+Added Component: Designator=C4(CN4)
+Add component (AddParameter): Name = "Value"; Value = "0.47uF"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=C3-1
+Added Pin To Net: NetName=VCC Pin=C3-2
+Added Pin To Net: NetName=-VCC Pin=C4-1
+Added Pin To Net: NetName=GND Pin=C4-2
+Added Member To Class: ClassName=Sheet2 Member=Component C3 '
+Added Member To Class: ClassName=Sheet2 Member=Component C4 0.1u
