@@ -1,6 +1,6 @@
 LTspice 26.0.2 for Windows
 Circuit: D:\DUT_SV3\20w_audio_power_amplifier\test\ocl-vi-sai-ltspice.net
-Start Time: Sat Oct 24 14:42:21 2026
+Start Time: Mon Nov  2 13:18:10 2026
 D:\DUT_SV3\20w_audio_power_amplifier\test\ocl-vi-sai-ltspice.net(71): Ignoring unknown model parameter. This may or may not be a problem.
 .MODEL 2SC2383 NPN(IS=1.8E-13 BF=140 NF=1.0 VAF=100 IKF=0.8 ISE=1E-14 NE=1.5 BR=4 NR=1.0 VAR=20 IKR=0.1 ISC=1E-14 NC=1.5 RB=5 RBM=1 RE=0.2 RC=0.8 CJE=40P VJE=0.75 MJE=0.33 CJC=15P VJC=0.75 MJC=0.33 TF=1.6N TR=20N VCEO=160 IPR=1)
                                                                                                                                                                                                                               ^^^^^
@@ -13,7 +13,7 @@ tnom = 27
 temp = 27
 method = trap
 Direct Newton iteration succeeded in finding operating point.
-Total elapsed time: 0.183 seconds.
+Total elapsed time: 0.134 seconds.
 
 Files loaded:
 D:\DUT_SV3\20w_audio_power_amplifier\test\ocl-vi-sai-ltspice.net
