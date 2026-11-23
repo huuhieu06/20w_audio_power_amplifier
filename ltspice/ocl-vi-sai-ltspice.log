@@ -1,16 +1,22 @@
 LTspice 26.0.2 for Windows
-Circuit: D:\DUT_SV3\20w_audio_power_amplifier\ltspice\ocl-vi-sai-ltspice.net
-Start Time: Mon Oct 12 23:29:58 2026
+Circuit: D:\DUT_SV3\20w_audio_power_amplifier\test\ocl-vi-sai-ltspice.net
+Start Time: Mon Nov 23 09:38:20 2026
+D:\DUT_SV3\20w_audio_power_amplifier\test\ocl-vi-sai-ltspice.net(71): Ignoring unknown model parameter. This may or may not be a problem.
+.MODEL 2SC2383 NPN(IS=1.8E-13 BF=140 NF=1.0 VAF=100 IKF=0.8 ISE=1E-14 NE=1.5 BR=4 NR=1.0 VAR=20 IKR=0.1 ISC=1E-14 NC=1.5 RB=5 RBM=1 RE=0.2 RC=0.8 CJE=40P VJE=0.75 MJE=0.33 CJC=15P VJC=0.75 MJC=0.33 TF=1.6N TR=20N VCEO=160 IPR=1)
+                                                                                                                                                                                                                              ^^^^^
+D:\DUT_SV3\20w_audio_power_amplifier\test\ocl-vi-sai-ltspice.net(72): Ignoring unknown model parameter. This may or may not be a problem.
+.MODEL 2SA1013 PNP(IS=2.2E-13 BF=120 NF=1.0 VAF=80 IKF=0.8 ISE=2E-14 NE=1.5 BR=3 NR=1.0 VAR=15 IKR=0.1 ISC=2E-14 NC=1.5 RB=6 RBM=1 RE=0.2 RC=0.9 CJE=60P VJE=0.75 MJE=0.33 CJC=35P VJC=0.75 MJC=0.33 TF=3.2N TR=30N VCEO=160 IPR=1)
+                                                                                                                                                                                                                             ^^^^^
 solver = Normal
 Maximum thread count: 8
 tnom = 27
 temp = 27
 method = trap
 Direct Newton iteration succeeded in finding operating point.
-Total elapsed time: 0.146 seconds.
+Total elapsed time: 0.137 seconds.
 
 Files loaded:
-D:\DUT_SV3\20w_audio_power_amplifier\ltspice\ocl-vi-sai-ltspice.net
+D:\DUT_SV3\20w_audio_power_amplifier\test\ocl-vi-sai-ltspice.net
 C:\Users\Administrator\AppData\Local\LTspice\lib\cmp\standard.dio
 C:\Users\Administrator\AppData\Local\LTspice\lib\cmp\standard.bjt
 
