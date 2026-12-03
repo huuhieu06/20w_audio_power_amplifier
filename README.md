@@ -1,30 +1,25 @@
 # 🔊 20W OCL Audio Power Amplifier
 
-Dự án thiết kế và mô phỏng bộ khuếch đại công suất âm thanh 20 W kiểu OCL
-(Output Capacitor-Less).
+## 📋 Design Requirements
 
-## Thông số thiết kế
-
-| Thông số | Giá trị mục tiêu |
+| **Parameter** | **Target Value** |
 |:---|:---:|
-| Kiểu khuếch đại | OCL |
-| Ngõ vào | Vi sai |
-| Công suất đầu ra | 20 W |
-| Trở kháng tải | 4 Ω |
-| Trở kháng đầu vào | 250 kΩ |
-| Điện áp đầu vào | 0.7 V |
-| Dải tần đáp ứng | 50 Hz – 15 kHz |
-| Méo hài tổng (THD) | ≤ 0.4 % |
+| Amplifier Type | OCL (Output Capacitor-Less) |
+| Input Configuration | Differential Input |
+| Output Power | 20 W |
+| Load Impedance | 4 Ω |
+| Input Impedance | 250 kΩ |
+| Input Voltage | 0.7 V |
+| Frequency Response | 50 Hz – 15 kHz |
+| Total Harmonic Distortion (THD) | ≤ 0.4 % |
+## 🛠️ Design Tools
 
-## Công cụ
+- **Altium Designer** – Schematic and PCB design
+- **Proteus 8 Professional** – Testing
+- **LTSpice** – Circuit operation simulation 
+- **Git/GitHub** – Source code and documentation management
 
-- **Altium Designer** – thiết kế sơ đồ nguyên lý và PCB
-- **Proteus 8 Professional** – mô phỏng, kiểm tra mạch
-- **LTspice** – mô phỏng hoạt động mạch
-- **Git/GitHub** – quản lý mã nguồn và tài liệu
-
-## Cấu trúc thư mục
-
+## 📁 Project structure
 ```text
 20w_audio_power_amplifier/
 ├── README.md
