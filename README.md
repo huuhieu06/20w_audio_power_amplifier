@@ -28,40 +28,35 @@ Dự án thiết kế và mô phỏng bộ khuếch đại công suất âm than
 ```text
 20w_audio_power_amplifier/
 ├── README.md
-├── datasheet/                 # Tài liệu linh kiện (hiện chưa có tệp)
-├── documentation/             # Báo cáo dự án
+├── datasheet/                 
+├── documentation/           
 │   ├── BaoCaoMoPhong_TNKTS.docx
 │   ├── BaoCaoMoPhong_TNKTS.pdf
 │   └── BaoCaoPBL2-KyThuatMachDienTu.docx
-├── ltspice/                   # Mô phỏng LTspice chính
+├── ltspice/                 
 │   ├── ocl-vi-sai-ltspice.asc
 │   ├── ocl-vi-sai-ltspice.log
 │   └── ocl-vi-sai-ltspice.raw
-├── mach-nguon/                # Thiết kế mạch nguồn bằng Altium
+├── mach-nguon/                
 │   ├── mach-nguon.PrjPcb
 │   ├── Sheet2.SchDoc
 │   ├── PCB2.PcbDoc
-│   ├── History/
-│   └── Project Logs for mach-nguon/
-├── pcb/                       # Thiết kế PCB và sơ đồ nguyên lý bằng Altium
+├── pcb/                      
 │   ├── ocl_vi_sai_pcb(huuhieu).PrjPcb
 │   ├── Sheet1.SchDoc
 │   ├── PCB1.PcbDoc
-│   ├── ocl_vi_sai_pcb(huuhieu).BomDoc
-│   ├── pcb_ocl_vs/            # Một phiên bản thiết kế PCB khác và output
+│   ├── pcb_ocl_vs/          
 │   ├── History/
 │   ├── Project Logs for ocl_vi_sai_pcb(huuhieu)/
 │   └── Project Outputs for ocl_vi_sai_pcb(huuhieu)/
-├── prophylactic/              # Các bản dự phòng/biến thể dự án
+├── prophylactic/          
 │   ├── altium/
 │   ├── ltspice/
 │   └── proteus/
-├── simulation-results/        # Kết quả mô phỏng (hiện chưa có tệp)
-└── test/                      # Mô phỏng kiểm tra LTspice
+├── simulation-results/        
+└── test/                   
     ├── ocl-vi-sai-test.asc
     ├── ocl-vi-sai-test.log
     └── ocl-vi-sai-test.raw
 ```
 
-Các thư mục `History`, `Project Logs`, `Project Outputs` và `__Previews`
-chứa lịch sử chỉnh sửa, nhật ký, dữ liệu xuất và ảnh xem trước do Altium tạo.
