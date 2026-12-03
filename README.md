@@ -63,11 +63,11 @@
 
 ### 2D PCB
 <p align="center">
-  <img src="simulation-results/simulate-2d.png" width="55%">
+  <img src="simulation-results/simulate-2d.png" width="65%">
 </p>
 
 ### 3D PCB
 <p align="center">
-  <img src="simulation-results/simulate-3d.png" width="55%">
+  <img src="simulation-results/simulate-3d.png" width="65%">
 </p>
 
