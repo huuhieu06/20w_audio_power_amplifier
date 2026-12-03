@@ -54,13 +54,20 @@
     ├── ocl-vi-sai-test.log
     └── ocl-vi-sai-test.raw
 ```
-## Schematic and PCB 
-### Schematic 
-![Schematic](simulation-results/schematic.png)
+## Schematic and PCB
+
+### Schematic
+<p align="center">
+  <img src="simulation-results/schematic.png" width="70%">
+</p>
 
 ### 2D PCB
-![2D Simulation](simulation-results/simulate-2d.png)
+<p align="center">
+  <img src="simulation-results/simulate-2d.png" width="55%">
+</p>
 
 ### 3D PCB
-![3D Simulation](simulation-results/simulate-3d.png)
+<p align="center">
+  <img src="simulation-results/simulate-3d.png" width="55%">
+</p>
 
