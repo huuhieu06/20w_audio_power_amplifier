@@ -1,0 +1,21 @@
+# Operating system and editor temporary files
+Thumbs.db
+Desktop.ini
+*.swp
+*.tmp
+*.bak
+~$*
+
+# LTspice simulation output
+*.raw
+*.log
+*.LOG
+*.net
+
+# Altium Designer generated files
+**/History/
+**/__Previews/
+**/Project Logs for */
+**/Project Outputs for */
+*.PrjPcbStructure
+*.SchDocPreview
