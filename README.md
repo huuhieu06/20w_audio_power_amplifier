@@ -25,34 +25,21 @@
 ├── README.md
 ├── datasheet/                 
 ├── documentation/           
-│   ├── BaoCaoMoPhong_TNKTS.docx
-│   ├── BaoCaoMoPhong_TNKTS.pdf
-│   └── BaoCaoPBL2-KyThuatMachDienTu.docx
+│   └── BaoCaoPBL2-KyThuatMachDienTu-final.docx
+│   └── BaoCaoPBL2-KyThuatMachDienTu-final.pdf
 ├── ltspice/                 
-│   ├── ocl-vi-sai-ltspice.asc
-│   ├── ocl-vi-sai-ltspice.log
-│   └── ocl-vi-sai-ltspice.raw
 ├── mach-nguon/                
 │   ├── mach-nguon.PrjPcb
 │   ├── Sheet2.SchDoc
 │   ├── PCB2.PcbDoc
 ├── pcb/                      
-│   ├── ocl_vi_sai_pcb(huuhieu).PrjPcb
+│   ├── ocl_vi_sai_pcb.PrjPcb
 │   ├── Sheet1.SchDoc
 │   ├── PCB1.PcbDoc
 │   ├── pcb_ocl_vs/          
 │   ├── History/
-│   ├── Project Logs for ocl_vi_sai_pcb(huuhieu)/
-│   └── Project Outputs for ocl_vi_sai_pcb(huuhieu)/
-├── prophylactic/          
-│   ├── altium/
-│   ├── ltspice/
-│   └── proteus/
 ├── simulation-results/        
 └── test/                   
-    ├── ocl-vi-sai-test.asc
-    ├── ocl-vi-sai-test.log
-    └── ocl-vi-sai-test.raw
 ```
 ## Schematic and PCB
 
