@@ -70,4 +70,11 @@
 <p align="center">
   <img src="simulation-results/simulate-3d.png" width="65%">
 </p>
+### Simulate 
+<p align="center">
+  <img src="simulation-results/simulate.png" width="65%">
+</p>
 
+<p align="center">
+  <img src="simulation-results/bandwidth.png" width="65%">
+</p>
