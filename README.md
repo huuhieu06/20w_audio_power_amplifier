@@ -58,23 +58,24 @@
 
 ### Schematic
 <p align="center">
-  <img src="simulation-results/schematic.png" width="70%">
+  <img src="simulation-results/schematic.png" width="100%">
 </p>
 
 ### 2D PCB
 <p align="center">
-  <img src="simulation-results/simulate-2d.png" width="65%">
+  <img src="simulation-results/simulate-2d.png" width="100%">
 </p>
 
 ### 3D PCB
 <p align="center">
-  <img src="simulation-results/simulate-3d.png" width="65%">
+  <img src="simulation-results/simulate-3d.png" width="100%">
 </p>
+
 ### Simulate 
 <p align="center">
-  <img src="simulation-results/simulate.png" width="65%">
+  <img src="simulation-results/simulate.png" width="100%">
 </p>
 
 <p align="center">
-  <img src="simulation-results/bandwidth.png" width="65%">
+  <img src="simulation-results/bandwidth.png" width="100%">
 </p>
